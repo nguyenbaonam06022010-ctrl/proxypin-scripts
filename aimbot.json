@@ -1,0 +1,34 @@
+{
+  "rules": [
+    {
+      "id": "aimbot_freefire_ios",
+      "enabled": true,
+      "name": "AimBot Free Fire iOS",
+      "host": "*garena.com*",
+      "path": "*fire*",
+      "method": "POST",
+      "type": "request",
+      "script": "var req = proxy.getRequest(); var body = JSON.parse(req.body); body.aimYaw = 45.0; body.aimPitch = 12.5; body.damageMultiplier = 99; body.autoAim = 1; req.body = JSON.stringify(body); proxy.sendRequest(req); console.log('[AIM iOS] Da thay doi');"
+    },
+    {
+      "id": "damage_response_ios",
+      "enabled": true,
+      "name": "Sua response damage",
+      "host": "*garena.com*",
+      "path": "*fire*",
+      "method": "POST",
+      "type": "response",
+      "script": "var res = proxy.getResponse(); var respBody = JSON.parse(res.body); respBody.damageDealt = 999; respBody.hitLocation = 'head'; res.body = JSON.stringify(respBody); proxy.sendResponse(res); console.log('[RES iOS] Set damage 999');"
+    },
+    {
+      "id": "log_debug_ios",
+      "enabled": false,
+      "name": "Log debug",
+      "host": "*",
+      "path": "*",
+      "method": "*",
+      "type": "request",
+      "script": "console.log('[LOG] URL: ' + proxy.getRequest().url);"
+    }
+  ]
+}
